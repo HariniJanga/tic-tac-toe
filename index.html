@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Modern Tic-Tac-Toe game with AI opponent and sound effects" />
+    <title>Tic-Tac-Toe Game</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <!-- Player name overlay -->
+    <div class="name-overlay" id="nameOverlay">
+        <div class="name-box">
+            <h2>Enter Player Names</h2>
+            
+            <!-- Game Mode Selection -->
+            <div class="mode-selection">
+                <button class="mode-btn active" id="btnModeVsPlayer" data-mode="player">
+                    👥 Player vs Player
+                </button>
+                <button class="mode-btn" id="btnModeVsAI" data-mode="ai">
+                    🤖 Player vs AI
+                </button>
+            </div>
+
+            <div class="input-row">
+                <label for="nameX">Player X</label>
+                <input type="text" id="nameX" placeholder="Player X name" maxlength="20" />
+            </div>
+            <div class="input-row" id="nameORow">
+                <label for="nameO">Player O</label>
+                <input type="text" id="nameO" placeholder="Player O name" maxlength="20" />
+            </div>
+            
+            <!-- AI Difficulty Selection -->
+            <div class="difficulty-row hidden" id="difficultyRow">
+                <label>AI Difficulty</label>
+                <div class="difficulty-buttons">
+                    <button class="difficulty-btn" data-difficulty="easy">Easy</button>
+                    <button class="difficulty-btn active" data-difficulty="medium">Medium</button>
+                    <button class="difficulty-btn" data-difficulty="hard">Hard</button>
+                </div>
+            </div>
+
+            <button class="btn btn-full" id="btnStart">Start Game</button>
+        </div>
+    </div>
+
+    <!-- Background decoration -->
+    <div class="bg-orbit"></div>
+    <div class="bg-orbit bg-orbit-2"></div>
+
+    <!-- Main game container -->
+    <div class="game-container">
+        <h1>Tic-Tac-Toe</h1>
+
+        <div class="status-panel">
+            <div class="status" id="status">Waiting for players…</div>
+            <div class="turn-indicator">
+                <div class="token token-x active" id="tokenX">X</div>
+                <div class="token token-o" id="tokenO">O</div>
+            </div>
+            <div class="players-line" id="playersLine"></div>
+        </div>
+
+        <div class="game-board" id="gameBoard"></div>
+
+        <div class="controls">
+            <button class="btn btn-full" id="btnNew">New Game</button>
+            <button class="btn btn-full btn-soft" id="btnResetScores">Reset Scores</button>
+        </div>
+
+        <div class="score-board">
+            <div class="score">X Wins: <span id="scoreX">0</span></div>
+            <div class="score">O Wins: <span id="scoreO">0</span></div>
+        </div>
+
+        <!-- Sound Toggle -->
+        <div class="sound-toggle" id="soundToggle" title="Toggle Sound">
+            <span class="sound-icon">🔊</span>
+        </div>
+    </div>
+
+    <!-- Small toast at bottom -->
+    <div class="toast" id="toast"></div>
+
+    <!-- Winner popup -->
+    <div class="winner-popup" id="winnerPopup">
+        <div class="winner-content">
+            <div class="winner-emoji" id="winnerEmoji">🎉</div>
+            <div class="winner-text" id="winnerText"></div>
+            <button class="btn btn-full btn-soft" id="btnCloseWinner">OK</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
